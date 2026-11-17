@@ -2,7 +2,7 @@ import styled from "styled-components";
 import {Section, SectionTitle} from "./blocks/ContactsBlock.tsx";
 import {centerContent, font} from "../GlobalStyles.ts";
 import logo from '../assets/images/logo.png';
-import tg from '../assets/images/TGLogo.svg';
+import max from '../assets/images/max.svg';
 import vk from '../assets/images/vk.svg';
 import rutube from '../assets/images/rutube_icon.png';
 import charter from '../assets/docs/charter.pdf';
@@ -12,7 +12,7 @@ import offer from '../assets/docs/offer.pdf';
 import personal_data from '../assets/docs/personal_data.pdf';
 import donation_individual from '../assets/docs/donation_individual.pdf';
 import donation_legal from '../assets/docs/donation_legal_entity.pdf';
-import {rutubeRedirect, tgRedirect, vkRedirect} from "../services/commonHandlers.ts";
+import {rutubeRedirect, maxRedirect, vkRedirect} from "../services/commonHandlers.ts";
 
 const FooterContainer = styled.footer`
     width: 100%;
@@ -21,7 +21,7 @@ const FooterContainer = styled.footer`
 `;
 
 const FooterContent = styled.div`
-    max-width: 1400px;
+    maxRedirect-width: 1400px;
     margin: 0 auto;
     padding: 0 20px;
     display: flex;
@@ -33,9 +33,9 @@ const FooterContent = styled.div`
 
 const FooterInfo = styled.p`
     ${font(14, null, 'Raleway')};
-    height: max-content;
+    height: maxRedirect-content;
     cursor: pointer;
-    width: max-content;
+    width: maxRedirect-content;
 
     transition: color 0.3s;
     &:hover {
@@ -45,7 +45,7 @@ const FooterInfo = styled.p`
 
 const FooterLink = styled.p`
     ${font(14, null, 'Raleway')};
-    height: max-content;
+    height: maxRedirect-content;
     cursor: pointer;
     transition: all 0.15s ease;
     
@@ -140,12 +140,12 @@ export function Footer() {
                     <SectionTitle style={{marginTop: '15px'}}>Социальные сети</SectionTitle>
                     <LinksContainer>
                         <LinksLogosContainer>
-                            <SocialIcon src={tg} alt={'фото'} onClick={tgRedirect}/>
-                            <SocialIcon src={vk} alt={'фото'} onClick={vkRedirect}/>
-                            <SocialIcon src={rutube} alt={'фото'} onClick={rutubeRedirect}/>
+                            <SocialIcon src={max} alt={'Max'} onClick={maxRedirect}/>
+                            <SocialIcon src={vk} alt={'VK'} onClick={vkRedirect}/>
+                            <SocialIcon src={rutube} alt={'Rutube'} onClick={rutubeRedirect}/>
                         </LinksLogosContainer>
                         <LinksTextContainer>
-                            <FooterLink onClick={tgRedirect}>t.me/ano_jitdalshe7</FooterLink>
+                            <FooterLink onClick={maxRedirect}>max.ru/channel_ANO_Jit_dalshe74</FooterLink>
                             <FooterLink onClick={vkRedirect}>vk.com/zhitdalshe74</FooterLink>
                             <FooterLink onClick={rutubeRedirect}>rutube.ru/channel/58973110</FooterLink>
                         </LinksTextContainer>

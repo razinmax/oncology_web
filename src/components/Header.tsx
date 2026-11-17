@@ -1,9 +1,9 @@
 import styled from 'styled-components';
 import logo from '../assets/images/logo.png';
 import vkIcon from '../assets/images/vk.svg';
-import tgIcon from '../assets/images/TGLogo.svg';
+import maxIcon from '../assets/images/max.svg';
 import rutubeIcon from '../assets/images/rutube_icon.png';
-import {rutubeRedirect, tgRedirect, vkRedirect} from "../services/commonHandlers.ts";
+import {maxRedirect, rutubeRedirect, vkRedirect} from "../services/commonHandlers.ts";
 
 import {Dropdown} from './common/Dropdown';
 import { useNavigate } from 'react-router-dom';
@@ -193,7 +193,7 @@ export const Header = () => {
 
                     <Socials>
                             <SocialIcon src={vkIcon} alt="VK" onClick={vkRedirect}/>
-                            <SocialIcon src={tgIcon} alt="Telegram" onClick={tgRedirect}/>
+                            <SocialIcon src={maxIcon} alt="Max" onClick={maxRedirect}/>
                             <SocialIcon src={rutubeIcon} alt="Rutube" onClick={rutubeRedirect}/>
                     </Socials>
 

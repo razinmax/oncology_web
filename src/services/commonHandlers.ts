@@ -1,4 +1,4 @@
-import {tgLink} from "./config.ts";
+import {maxLink} from "./config.ts";
 import {vkLink} from "./config.ts";
 import {rutubeLink} from "./config.ts";
 
@@ -6,8 +6,8 @@ export const openInNewTab = (link: string) => {
     window.open(link, "_blank");
 };
 
-export const tgRedirect = () => {
-    openInNewTab(tgLink);
+export const maxRedirect = () => {
+    openInNewTab(maxLink);
 }
 
 export const vkRedirect = () => {
