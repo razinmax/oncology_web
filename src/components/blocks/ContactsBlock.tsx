@@ -8,6 +8,11 @@ export const ContactsSection = styled.div`
     justify-content: left;
     align-items: start;
     gap: 40px;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        gap: 24px;
+    }
 `;
 
 const Title = styled.h2`
@@ -30,17 +35,42 @@ export const ContactInfo = styled.p`
     margin: 8px 0;
 `;
 
+const CityLabel = styled.p`
+    ${font(14, null, 'Golos')};
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #9E9E9E;
+    margin: 12px 0 0;
+`;
+
 export const ContactsBlock = () => {
     return (
         <MainSection id={'contacts'} style={{gap: '25px', maxWidth: '1100px', margin: '0 auto', width: '100%'}}>
             <Title>Контакты</Title>
 
-            <YandexMap />
+            <YandexMap
+                zoom={9}
+                points={[
+                    { caption: 'Головной офис', coords: [55.195308, 61.281452] },
+                    { caption: 'Кабинет доверия', coords: [55.134795, 61.369819] },
+                    { caption: 'Миасс, ул. Ильмен-Тау, 3', coords: [55.150077, 60.160696] },
+                ]}
+            />
 
             <ContactsSection>
-                <Section  style={{width: '30%'}}>
+                <Section style={{width: '45%', minWidth: 0}}>
                     <SectionTitle>Адреса</SectionTitle>
-                    <ContactInfo>454100, Челябинская обл., г. Челябинск, ул. Бейвеля, д. 22, офис 1</ContactInfo>
+
+                    <CityLabel>Г. Челябинск</CityLabel>
+                    <ContactInfo>
+                        454100, Челябинская обл., г. Челябинск, ул. Бейвеля, д. 22, офис 1
+                    </ContactInfo>
+                    <ContactInfo>
+                        г. Челябинск, ул. Блюхера, д. 42Б, кабинет № 1.32/3
+                    </ContactInfo>
+
+                    <CityLabel>Г. Миасс, Челябинская область</CityLabel>
+                    <ContactInfo>г. Миасс, ул. Ильмен-Тау, д. 3, кабинет 11</ContactInfo>
                 </Section>
 
                 <Section>
