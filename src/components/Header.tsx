@@ -215,6 +215,7 @@ const Overlay = styled.div`
 `;
 
 const Drawer = styled.nav`
+    position: relative;   /* добавить */
     width: 100%;
     max-width: 343px;
     max-height: 100%;
@@ -259,6 +260,31 @@ const DrawerGroupTitle = styled.p`
     letter-spacing: 0.08em;
 `;
 
+const CloseButton = styled.button`
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+
+    background: none;
+    border: none;
+    border-radius: 50%;
+
+    color: #00373E;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &:hover {
+        background: rgba(0, 55, 62, 0.08);
+    }
+`;
+
 export const Header = () => {
 
     const navigate = useNavigate();
@@ -278,6 +304,7 @@ export const Header = () => {
     const menu: { title?: string; items: { label: string; path: string }[] }[] = [
         {
             items: [
+                {label: 'Главная', path: '/'},
                 {label: 'Команда', path: '/team'},
                 {label: 'Отчёты', path: '#reports'},
                 {label: 'События', path: '/events'},
@@ -375,7 +402,7 @@ export const Header = () => {
                 </RightSection>
 
             </HeaderContainer>
-            
+
             <MobileHeader>
                 <MobileRow>
                     <MenuButton onClick={() => setIsOpen(true)}>
@@ -397,9 +424,9 @@ export const Header = () => {
             {isOpen && (
                 <Overlay onClick={() => setIsOpen(false)}>
                     <Drawer onClick={(e) => e.stopPropagation()}>
-                        <DrawerItem onClick={() => setIsOpen(false)}>
-                            <FiX size={20} style={{verticalAlign: 'middle'}}/> Закрыть
-                        </DrawerItem>
+                        <CloseButton aria-label="Закрыть меню" onClick={() => setIsOpen(false)}>
+                            <FiX size={24}/>
+                        </CloseButton>
 
                         {menu.map((group, i) => (
                             <Fragment key={i}>

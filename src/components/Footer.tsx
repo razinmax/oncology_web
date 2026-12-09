@@ -160,6 +160,13 @@ const LinksLogosContainer = styled.div`
     margin-top: 4px;
 `;
 
+const DocLink = styled.a`
+    display: block;
+    width: auto;        /* перебиваем max-content из index.css */
+    max-width: 100%;
+    min-width: 0;
+`;
+
 export function Footer() {
     return (
         <FooterContainer>
@@ -172,15 +179,17 @@ export function Footer() {
 
                 <Column $w='10%'>
                     <SectionTitle>Карта сайта</SectionTitle>
-                    <FooterInfo onClick={() => window.location.href = '/'}>Главная</FooterInfo>
-                    <FooterInfo onClick={() => window.location.href = '/team'}>Команда</FooterInfo>
-                    <FooterInfo onClick={() => window.location.href = '/contacts'}>Контакты</FooterInfo>
-                    <FooterInfo onClick={() => window.location.href = '/events'}>События</FooterInfo>
-                    <FooterInfo onClick={() => window.location.href = '/consultation'}>Консультации</FooterInfo>
-                    <FooterInfo onClick={() => window.location.href = '/volunteer'}>Волонтёрство</FooterInfo>
-                    <FooterInfo onClick={() => window.location.href = '/support-group'}>Группы поддержки</FooterInfo>
-                    <FooterInfo onClick={() => window.location.href = '/donation'}>Пожертвование</FooterInfo>
-                    <FooterInfo onClick={() => window.location.href = '/articles'}>Статьи</FooterInfo>
+                    <SiteMapLinks>
+                        <FooterInfo onClick={() => window.location.href = '/'}>Главная</FooterInfo>
+                        <FooterInfo onClick={() => window.location.href = '/team'}>Команда</FooterInfo>
+                        <FooterInfo onClick={() => window.location.href = '/contacts'}>Контакты</FooterInfo>
+                        <FooterInfo onClick={() => window.location.href = '/events'}>События</FooterInfo>
+                        <FooterInfo onClick={() => window.location.href = '/consultation'}>Консультации</FooterInfo>
+                        <FooterInfo onClick={() => window.location.href = '/volunteer'}>Волонтёрство</FooterInfo>
+                        <FooterInfo onClick={() => window.location.href = '/support-group'}>Группы поддержки</FooterInfo>
+                        <FooterInfo onClick={() => window.location.href = '/donation'}>Пожертвование</FooterInfo>
+                        <FooterInfo onClick={() => window.location.href = '/articles'}>Статьи</FooterInfo>
+                    </SiteMapLinks>
                 </Column>
 
                 <Column $w='20%'>
@@ -206,27 +215,27 @@ export function Footer() {
 
                 <Column>
                     <SectionTitle>Документы</SectionTitle>
-                    <a href={charter} target="_blank" rel="noopener noreferrer">
+                    <DocLink href={charter} target="_blank" rel="noopener noreferrer">
                         <FooterInfo>Устав «Жить дальше»</FooterInfo>
-                    </a>
-                    <a href={state_reg} target="_blank" rel="noopener noreferrer">
+                    </DocLink>
+                    <DocLink href={state_reg} target="_blank" rel="noopener noreferrer">
                         <FooterInfo>Свидетельство о государственной регистрации</FooterInfo>
-                    </a>
-                    <a href={tax_reg} target="_blank" rel="noopener noreferrer">
+                    </DocLink>
+                    <DocLink href={tax_reg} target="_blank" rel="noopener noreferrer">
                         <FooterInfo>Свидетельство о постановке на учёт в налоговом органе</FooterInfo>
-                    </a>
-                    <a href={offer} target="_blank" rel="noopener noreferrer">
+                    </DocLink>
+                    <DocLink href={offer} target="_blank" rel="noopener noreferrer">
                         <FooterInfo>Договор оферты АНО «Жить дальше» 2025</FooterInfo>
-                    </a>
-                    <a href={personal_data} target="_blank" rel="noopener noreferrer">
+                    </DocLink>
+                    <DocLink href={personal_data} target="_blank" rel="noopener noreferrer">
                         <FooterInfo>Политика обработки персональных данных АНО «Жить дальше»</FooterInfo>
-                    </a>
-                    {/* <a href={donation_individual} target="_blank" rel="noopener noreferrer">
+                    </DocLink>
+                    {/* <DocLink href={donation_individual} target="_blank" rel="noopener noreferrer">
                         <FooterInfo>Договор пожертвования для физических лиц</FooterInfo>
-                    </a>
-                    <a href={donation_legal} target="_blank" rel="noopener noreferrer">
+                    </DocLink>
+                    <DocLink href={donation_legal} target="_blank" rel="noopener noreferrer">
                         <FooterInfo>Договор пожертвования для юридических лиц</FooterInfo>
-                    </a> */}
+                    </DocLink> */}
                     <SectionTitle style={{marginTop: '15px'}}>Реквизиты</SectionTitle>
                     <FooterInfo>ИНН: 7448228314</FooterInfo>
                     <FooterInfo>КПП: 744801001</FooterInfo>
