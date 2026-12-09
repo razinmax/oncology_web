@@ -7,6 +7,10 @@ import {maxRedirect, rutubeRedirect, vkRedirect} from "../services/commonHandler
 
 import {Dropdown} from './common/Dropdown';
 import { useNavigate } from 'react-router-dom';
+import {Fragment, useEffect, useState} from 'react';
+import {FiMenu, FiX} from 'react-icons/fi';
+
+const MOBILE = '@media (max-width: 1100px)';
 
 const HeaderWrapper = styled.header`
     position: sticky;
@@ -19,6 +23,10 @@ const HeaderWrapper = styled.header`
     justify-content: center;
 
     padding: 15px 20px;
+
+    ${MOBILE} {
+        padding: 10px;
+    }
 `;
 
 const HeaderContainer = styled.div`
@@ -31,6 +39,9 @@ const HeaderContainer = styled.div`
 
     padding: 0 10px;
     gap: 18px;                 /* было 20px */
+    ${MOBILE} {
+        display: none;
+    }
 `;
 
 const Nav = styled.nav`
@@ -123,10 +134,173 @@ const ButtonWrapper = styled.div`
     gap: 10px;
 `;
 
+const MobileHeader = styled.div`
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+
+    ${MOBILE} {
+        display: flex;
+    }
+`;
+
+const MobileRow = styled.div`
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 9px;
+`;
+
+const MenuButton = styled.button`
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: none;
+    border: none;
+    padding: 13px 0;
+    border-radius: 15px;
+
+    color: #00373E;
+    font-size: 18px;
+    font-family: 'Open Sans', sans-serif;
+    line-height: 25px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+`;
+
+const MobileLogo = styled.img`
+    width: 108px;
+    height: auto;
+    cursor: pointer;
+`;
+
+const MobileCtaRow = styled.div`
+    display: flex;
+    gap: 10px;
+    padding: 0 3px;
+`;
+
+const MobileCta = styled.button<{ $bg: string; $grow?: boolean }>`
+    flex: ${({$grow}) => ($grow ? '1' : 'none')};
+    height: 42px;
+    padding: 0 16px;
+
+    background: ${({$bg}) => $bg};
+    color: white;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+
+    font-size: 18px;
+    font-family: 'Open Sans', sans-serif;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+`;
+
+const Overlay = styled.div`
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
+`;
+
+const Drawer = styled.nav`
+    width: 100%;
+    max-width: 343px;
+    max-height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    padding: 30px 24px;
+
+    background: #FEFCF6;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 20px;
+`;
+
+const DrawerItem = styled.button`
+    background: none;
+    border: none;
+    padding: 0;
+
+    color: #00373E;
+    font-size: 18px;
+    font-family: 'Open Sans', sans-serif;
+    line-height: 25px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+
+    &:hover {
+        color: #47AEBC;
+    }
+`;
+
+const DrawerGroupTitle = styled.p`
+    margin-top: 9px;
+
+    color: #47AEBC;
+    font-size: 14px;
+    font-family: 'Open Sans', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+`;
+
 export const Header = () => {
 
     const navigate = useNavigate();
-    
+    const [isOpen, setIsOpen] = useState(false);
+
+    // блокируем прокрутку страницы, пока меню открыто
+    useEffect(() => {
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+        return () => { document.body.style.overflow = ''; };
+    }, [isOpen]);
+
+    const go = (path: string) => {
+        setIsOpen(false);
+        navigate(path);
+    };
+
+    const menu: { title?: string; items: { label: string; path: string }[] }[] = [
+        {
+            items: [
+                {label: 'Команда', path: '/team'},
+                {label: 'Отчёты', path: '#reports'},
+                {label: 'События', path: '/events'},
+                {label: 'Контакты', path: '/contacts'},
+            ],
+        },
+        {
+            title: 'Нужна помощь',
+            items: [
+                {label: 'Консультации', path: '/consultation'},
+                {label: 'Группы поддержки', path: '/support-group'},
+                {label: 'Статьи', path: '/articles'},
+            ],
+        },
+        {
+            title: 'Хочу помочь',
+            items: [
+                {label: 'Пожертвование', path: '/donation'},
+                {label: 'Волонтёрство', path: '/volunteer'},
+            ],
+        },
+    ];
+
     return (
         <HeaderWrapper>
 
@@ -201,7 +375,45 @@ export const Header = () => {
                 </RightSection>
 
             </HeaderContainer>
+            
+            <MobileHeader>
+                <MobileRow>
+                    <MenuButton onClick={() => setIsOpen(true)}>
+                        <FiMenu size={22}/> Меню
+                    </MenuButton>
+                    <MobileLogo src={logo} alt="Логотип" onClick={() => go('/')}/>
+                </MobileRow>
 
+                <MobileCtaRow>
+                    <MobileCta $bg="#47AEBC" $grow onClick={() => go('/consultation')}>
+                        Мне нужна помощь
+                    </MobileCta>
+                    <MobileCta $bg="#6F5BA6" onClick={() => go('/donation')}>
+                        Помочь
+                    </MobileCta>
+                </MobileCtaRow>
+            </MobileHeader>
+
+            {isOpen && (
+                <Overlay onClick={() => setIsOpen(false)}>
+                    <Drawer onClick={(e) => e.stopPropagation()}>
+                        <DrawerItem onClick={() => setIsOpen(false)}>
+                            <FiX size={20} style={{verticalAlign: 'middle'}}/> Закрыть
+                        </DrawerItem>
+
+                        {menu.map((group, i) => (
+                            <Fragment key={i}>
+                                {group.title && <DrawerGroupTitle>{group.title}</DrawerGroupTitle>}
+                                {group.items.map((item) => (
+                                    <DrawerItem key={item.path} onClick={() => go(item.path)}>
+                                        {item.label}
+                                    </DrawerItem>
+                                ))}
+                            </Fragment>
+                        ))}
+                    </Drawer>
+                </Overlay>
+            )}
         </HeaderWrapper>
     );
 };
