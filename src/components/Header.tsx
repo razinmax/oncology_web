@@ -13,7 +13,7 @@ const HeaderWrapper = styled.header`
     top: 0;
     z-index: 999;
 
-    background-color: #FCFEF1;
+    background-color: #FEFCF6;
 
     display: flex;
     justify-content: center;
@@ -27,9 +27,10 @@ const HeaderContainer = styled.div`
 
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;   /* было space-between */
 
-    gap: 20px;
+    padding: 0 10px;
+    gap: 18px;                 /* было 20px */
 `;
 
 const Nav = styled.nav`
@@ -134,7 +135,7 @@ export const Header = () => {
                 <Nav>
                     <Dropdown
                         title="О нас"
-                        menuBg="#FCFEF1"
+                        menuBg="#FEFCF6"
                         items={[
                             {label: 'Команда', href: '/team'},
                             {label: 'Отчёты', href: '#reports'},

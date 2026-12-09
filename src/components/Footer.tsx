@@ -169,12 +169,12 @@ export function Footer() {
                     <a href={personal_data} target="_blank" rel="noopener noreferrer">
                         <FooterInfo>Политика обработки персональных данных АНО «Жить дальше»</FooterInfo>
                     </a>
-                    <a href={donation_individual} target="_blank" rel="noopener noreferrer">
+                    {/* <a href={donation_individual} target="_blank" rel="noopener noreferrer">
                         <FooterInfo>Договор пожертвования для физических лиц</FooterInfo>
                     </a>
                     <a href={donation_legal} target="_blank" rel="noopener noreferrer">
                         <FooterInfo>Договор пожертвования для юридических лиц</FooterInfo>
-                    </a>
+                    </a> */}
                     <SectionTitle style={{marginTop: '15px'}}>Реквизиты</SectionTitle>
                     <FooterInfo>ИНН: 7448228314</FooterInfo>
                     <FooterInfo>КПП: 744801001</FooterInfo>
