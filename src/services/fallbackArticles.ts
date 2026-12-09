@@ -1,10 +1,11 @@
-import counselingPhoto from '../assets/images/counseling.jpg';
+import article1Photo from '../assets/images/article1.png'
 
 export interface FallbackArticle {
     id: number;
     title: string;
     shortText: string;
     imageUrl: string;
+    author?: string;
     text: string;
 }
 
@@ -16,7 +17,8 @@ export const fallbackArticles: FallbackArticle[] = [
         title: 'Жизнь после ремиссии: как победить страх рецидива и начать планировать будущее',
         shortText:
             'Почему после окончания лечения вместо радости приходит тревога, что такое синдром «Дамоклова меча» и как шаг за шагом научиться жить дальше без постоянного страха.',
-        imageUrl: counselingPhoto,
+        imageUrl: article1Photo,
+        author: "Иван Иванов",
         text: `Выход в ремиссию часто требует более глубокой психологической работы, чем этап лечения.
 Казалось бы, день, когда врач произносит долгожданное: «Вы в ремиссии, лечение окончено», должен стать самым счастливым в жизни. Близкие выдыхают с облегчением, друзья поздравляют, а от самого человека ждут возвращения к прежней, «нормальной» и радостной жизни.
 

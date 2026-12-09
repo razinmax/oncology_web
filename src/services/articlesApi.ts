@@ -12,6 +12,7 @@ export interface Article {
     title: string;
     text: string;
     imageUrl?: string;
+    author?: string;
 }
 
 // TODO: заменить на реальный адрес API из админки

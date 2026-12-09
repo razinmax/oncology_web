@@ -17,13 +17,14 @@ const ArticleContainer = styled.article`
 
     max-width: 1100px;
     width: 100%;
-    margin: 0 auto;
+    margin: 0 auto 60px;
     box-sizing: border-box;
 
     @media (max-width: 768px) {
         border-radius: 40px;
         padding: 30px 0;
         gap: 24px;
+        margin-bottom: 40px;
     }
 `;
 
@@ -43,24 +44,56 @@ const BackLink = styled(Link)`
     }
 `;
 
-const Header = styled.h1`
-    ${font(52, null, 'Golos')};
+const ArticleIntro = styled.div`
     width: 78%;
-    text-align: center;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    align-items: center;
+    gap: 35px;
 
     @media (max-width: 768px) {
-        ${font(32, null, 'Golos')};
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
 `;
 
+const IntroText = styled.div`
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+`;
+
+const Header = styled.h1`
+    ${font(42, 52, 'Golos')};
+    text-align: left;
+    margin: 0;
+
+    @media (max-width: 768px) {
+        ${font(32, 40, 'Golos')};
+    }
+`;
+
+const Author = styled.p`
+    ${font(17, 25, 'Raleway')};
+    text-align: left;
+    color: #555;
+    margin: 0;
+`;
+
 const ImageContainer = styled.div`
-    width: 78%;
-    max-width: 420px;
-    aspect-ratio: 1 / 1;
-    border-radius: 40px;
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 4 / 3;
+    border-radius: 28px;
     overflow: hidden;
     position: relative;
     flex-shrink: 0;
+
+    @media (max-width: 768px) {
+        max-width: 100%;
+        aspect-ratio: 16 / 9;
+    }
 `;
 
 const Image = styled.img`
@@ -78,6 +111,7 @@ const Text = styled.p`
     width: 78%;
     text-align: left;
     white-space: pre-line;
+    margin: 0;
 
     @media (max-width: 768px) {
         ${font(16, 24, 'Raleway')};
@@ -109,12 +143,22 @@ export function ArticlePage() {
     return (
         <ArticleContainer>
             <BackLink to="/articles">← Все статьи</BackLink>
-            <Header>{article.title}</Header>
-            {article.imageUrl && (
-                <ImageContainer>
-                    <Image src={article.imageUrl} alt={article.title} />
-                </ImageContainer>
-            )}
+
+            <ArticleIntro>
+                <IntroText>
+                    <Header>{article.title}</Header>
+                    <Author>
+                        Автор: {article.author ?? 'Команда АНО «Жить дальше»'}
+                    </Author>
+                </IntroText>
+
+                {article.imageUrl && (
+                    <ImageContainer>
+                        <Image src={article.imageUrl} alt={article.title} />
+                    </ImageContainer>
+                )}
+            </ArticleIntro>
+
             <Text>{article.text}</Text>
         </ArticleContainer>
     );
