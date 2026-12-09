@@ -112,18 +112,6 @@ const AboutUsMainImage = styled.img`
 `;
 
 export function AboutUsBlock() {
-    const foundationDate = new Date(2020, 9, 19)
-    const now = new Date()
-
-    let years = now.getFullYear() - foundationDate.getFullYear()
-
-    const hasBirthdayPassed =
-        now.getMonth() > foundationDate.getMonth() ||
-        (now.getMonth() === foundationDate.getMonth() && now.getDate() >= foundationDate.getDate())
-
-    if (!hasBirthdayPassed) {
-        years -= 1
-    }
     return (
             <AboutUsArticle id={'about'}>
             <DesktopOnly>

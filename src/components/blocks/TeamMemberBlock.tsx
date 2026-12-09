@@ -15,13 +15,14 @@ const MemberArticle = styled.article<{
     align-items: stretch;
 
     gap: 5%;
-    padding: 5% 6%;
-    overflow: hidden;
+    padding: ${({$bgColor}) => ($bgColor ? '25px 30px' : '0 30px')};
+    border-radius: 60px;
+    background-color: ${({$bgColor}) => $bgColor || 'transparent'};
 
-    background-color: ${({ $bgColor }) =>
-        $bgColor || 'transparent'};
-
-    border-radius: 70px;
+    @media (max-width: 768px) {
+        padding: ${({$bgColor}) => ($bgColor ? '30px 20px' : '0 20px')};
+        border-radius: 40px;
+    }
 `;
 
 const ContentContainer = styled.div`
@@ -40,7 +41,7 @@ const Name = styled.h2`
 `;
 
 const Description = styled.p`
-    ${font(20, 35, 'Raleway')};
+    ${font(20, 30, 'Raleway')};
     flex: 1;
 
   white-space: pre-line;
@@ -83,8 +84,15 @@ const Image = styled.img<{
     object-position: ${({ $position }) => $position || 'center'};
 `;
 
+const Role = styled.strong`
+    display: block;
+    margin-bottom: 12px;
+    ${font(20, 30, 'Golos')};   /* Golos у вас жирный */
+`;
+
 interface TeamMemberBlockProps {
     name: string;
+    role?: string; 
     description: string;
     photo: string;
 
@@ -97,6 +105,7 @@ interface TeamMemberBlockProps {
 
 export function TeamMemberBlock({
     name,
+    role,
     description,
     photo,
     isReversed = false,
@@ -111,6 +120,7 @@ return (
             <>
                 <ContentContainer>
                     <Description>
+                        {role && <Role>{role}</Role>}
                         {description}
                     </Description>
                 </ContentContainer>
@@ -145,6 +155,7 @@ return (
 
                 <ContentContainer>
                     <Description>
+                        {role && <Role>{role}</Role>}
                         {description}
                     </Description>
                 </ContentContainer>
