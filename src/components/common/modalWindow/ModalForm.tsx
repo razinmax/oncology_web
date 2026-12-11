@@ -12,16 +12,47 @@ const FormContainer = styled.form`
     flex-direction: column;
     align-items: start;
     gap: 15px;
-    height: max-content;
-    width: min-content;
-    min-width: 400px;
+
+    width: min(520px, calc(100vw - 32px));
+    min-width: 0;
+    max-height: calc(100dvh - 32px);
+
     padding: 40px 45px;
+    box-sizing: border-box;
     position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    /* Растягиваем поля на всю доступную ширину */
+    > .g-text-input,
+    > .g-select,
+    > .g-text-area {
+        width: 100%;
+        min-width: 0;
+    }
+
+    @media (max-width: 768px) {
+        width: calc(100vw - 32px);
+        max-height: calc(100dvh - 24px);
+        padding: 48px 20px 24px;
+        gap: 12px;
+    }
+
+    @media (max-width: 360px) {
+        width: calc(100vw - 20px);
+        padding: 44px 14px 20px;
+    }
 `;
 
 const FormHeader = styled.span`
     ${font(26, null, 'Golos')};
     margin-bottom: 10px;
+    width: 100%;
+
+    @media (max-width: 768px) {
+        ${font(22, null, 'Golos')};
+        margin-bottom: 5px;
+    }
 `;
 
 const CloseButton = styled.button`
