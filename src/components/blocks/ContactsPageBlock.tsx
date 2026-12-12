@@ -9,23 +9,43 @@ const PageStack = styled.div`
     flex-direction: column;
     gap: 56px;
     width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    @media (max-width: 768px) {
+        gap: 36px;
+    }
 `;
 
 const CitySection = styled.section`
     display: flex;
     flex-direction: column;
     gap: 28px;
+    min-width: 0;
+
+    @media (max-width: 768px) {
+        gap: 20px;
+    }
 `;
 
 const CityTitle = styled.h2`
     ${font(32, 40, 'Golos')};
     margin: 0;
+
+    @media (max-width: 768px) {
+        ${font(26, 32, 'Golos')};
+    }
 `;
 
 const GeneralContacts = styled.div`
     display: flex;
     flex-wrap: wrap;
     gap: 32px 64px;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        gap: 20px;
+    }
 `;
 
 const OfficesGrid = styled.div`
@@ -50,12 +70,18 @@ const OfficeCard = styled.div`
 const CardTitle = styled.h3`
     ${font(28, 36, 'Golos')};
     margin: 0;
+
+    @media (max-width: 768px) {
+        ${font(22, 28, 'Golos')};
+    }
 `;
 
 const Section = styled.div`
     display: flex;
     flex-direction: column;
     gap: 6px;
+    min-width: 0;
+    max-width: 100%;
 `;
 
 const SectionTitle = styled.p`
@@ -70,20 +96,37 @@ const ContactLink = styled.a`
     ${font(18, 28, 'Raleway')};
     color: inherit;
     text-decoration: none;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 
     &:hover {
         text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+        ${font(16, 24, 'Raleway')};
+        width: 100%;
+        overflow-wrap: anywhere;
     }
 `;
 
 const ContactText = styled.p`
     ${font(18, 28, 'Raleway')};
     margin: 0;
+
+    @media (max-width: 768px) {
+        ${font(16, 24, 'Raleway')};
+        overflow-wrap: anywhere;
+    }
 `;
 
 // ── Map wrapper ───────────────────────────────────────────────────────────────
 
 const MapWrapper = styled.div`
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     border-radius: 16px;
     overflow: hidden;
 `;

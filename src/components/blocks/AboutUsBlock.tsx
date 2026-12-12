@@ -74,6 +74,7 @@ const AboutUsHeader = styled.h1`
     @media (max-width: 768px) {
         ${font(32, null, 'Golos')};
         padding: 20px 0;
+            transform: translateY(-30px);
     }
 `;
 

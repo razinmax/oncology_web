@@ -14,6 +14,13 @@ const ReviewsContainer = styled.section`
     border-radius: 70px;
     background-color: rgba(0, 177, 197, 0.2);
     position: relative;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        padding: 20px 15px;
+        gap: 20px;
+        border-radius: 25px;
+    }
 `;
 
 const LeftColumn = styled.div`
@@ -23,29 +30,54 @@ const LeftColumn = styled.div`
     display: flex;
     flex-direction: column;
     position: relative;
+
+    @media (max-width: 768px) {
+        max-width: 100%;
+        width: 100%;
+        height: auto;
+    }
 `;
 
 const LeftColumnWrapper = styled.div`
     flex: 1;
     overflow-y: auto;
     padding-right: 15px;
-    
     margin-bottom: 15px;
+
+    @media (max-width: 768px) {
+        max-height: none;
+        overflow-y: visible;
+        padding-right: 0;
+    }
 `;
 
 const RightColumn = styled.div`
     flex: 1;
     max-width: 40%;
+
+    @media (max-width: 768px) {
+        display: none;
+    }
 `;
 
 const Title = styled.h2`
     ${font(52, null, 'Golos')};
+
+    @media (max-width: 768px) {
+        ${font(32, null, 'Golos')};
+        text-align: center;
+        margin: 0;
+    }
 `;
 
 const ReviewList = styled.div`
     display: flex;
     flex-direction: column;
     gap: 20px;
+
+    @media (max-width: 768px) {
+        gap: 12px;
+    }
 `;
 
 const ReviewCard = styled.div<{ isActive: boolean }>`
@@ -59,6 +91,18 @@ const ReviewCard = styled.div<{ isActive: boolean }>`
     &:hover {
         background: #e3f2fd;
     }
+
+    @media (max-width: 768px) {
+        padding: 15px;
+        border-radius: 18px;
+        cursor: default;
+        background: #f9f9f9;
+        border-left-color: transparent;
+
+        &:hover {
+            background: #f9f9f9;
+        }
+    }
 `;
 
 const ReviewHeader = styled.div`
@@ -68,6 +112,22 @@ const ReviewHeader = styled.div`
 const ReviewPreview = styled.p`
     ${font(20, null, 'Raleway')};
     overflow: hidden;
+
+    @media (max-width: 768px) {
+        display: none;
+    }
+`;
+
+const MobileReviewText = styled.p`
+    display: none;
+
+    @media (max-width: 768px) {
+        display: block;
+        ${font(16, 24, 'Raleway')};
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+        margin-bottom: 0;
+    }
 `;
 
 const ExpandedReview = styled.div`
@@ -77,14 +137,30 @@ const ExpandedReview = styled.div`
     height: auto;
     position: sticky;
     top: 180px;
+
+    @media (max-width: 768px) {
+        display: none;
+    }
 `;
 
 const FullReviewText = styled.p`
     ${font(20, null, 'Raleway')};
+
+    @media (max-width: 768px) {
+        ${font(16, 24, 'Raleway')};
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
 `;
 
 const ReviewField = styled.p`
     ${font(20, null, 'Golos')};
+
+    @media (max-width: 768px) {
+        ${font(16, 22, 'Golos')};
+        text-align: left;
+        margin: 0;
+    }
 `;
 
 export const ReviewsBlock = () => {
@@ -182,6 +258,10 @@ export const ReviewsBlock = () => {
                                     <ReviewPreview>
                                         {review.text.split('\n')[0]}
                                     </ReviewPreview>
+
+                                    <MobileReviewText>
+                                        {review.text}
+                                    </MobileReviewText>
                                 </ReviewCard>
                             ))}
                         </ReviewList>

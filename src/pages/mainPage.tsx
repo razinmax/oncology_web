@@ -37,6 +37,10 @@ export const MainArticle = styled.article`
     min-height: 400px;
     height: max-content;
     display: block;
+
+    @media (max-width: 768px) {
+        min-height: unset;
+    }
 `;
 
 export const ArticleHeader = styled.h2`

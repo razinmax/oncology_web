@@ -6,6 +6,7 @@ import {Event} from "../../services/types.ts";
 import {ArticleHeader, MainSection} from "../../pages/mainPage.tsx";
 import {useNavigate} from "react-router-dom";
 
+
 const EventsContainer = styled.div`
     width: 100%;
     max-width: 1100px;
@@ -16,7 +17,16 @@ const EventsContainer = styled.div`
     flex-direction: column;
     gap: 30px;
     padding: 10px;
+    box-sizing: border-box;
+
+    @media (max-width: 768px) {
+        height: auto;
+        overflow-y: visible;
+        gap: 18px;
+        padding: 0 4px;
+    }
 `;
+
 
 const EventItem = styled.article`
     display: flex;
@@ -25,6 +35,7 @@ const EventItem = styled.article`
     border-radius: 15px;
     background-color: rgba(0, 177, 197, 0.1);
     height: 260px;
+    box-sizing: border-box;
 
     &:hover img {
         scale: 1.035;
@@ -34,12 +45,27 @@ const EventItem = styled.article`
     &:hover {
         cursor: pointer;
     }
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        height: auto;
+        gap: 12px;
+        padding: 12px;
+    }
 `;
+
 
 const EventImageContainer = styled.div`
     width: 260px;
     height: 260px;
     border-radius: 15px;
+    flex-shrink: 0;
+    overflow: hidden;
+
+    @media (max-width: 768px) {
+        width: 100%;
+        height: 190px;
+    }
 `;
 
 const EventImage = styled.img`
@@ -50,16 +76,28 @@ const EventImage = styled.img`
     transition: 0.3s all ease;
 `;
 
+
 const EventContent = styled.div`
     display: flex;
     flex-direction: column;
     flex: 1;
+    min-width: 0;
     gap: 20px;
+
+    @media (max-width: 768px) {
+        gap: 10px;
+    }
 `;
+
 
 const EventDate = styled.span`
     ${font(20, 20, 'Raleway')};
     color: rgba(7, 105, 116, 0.8);
+
+    @media (max-width: 768px) {
+        ${font(15, 20, 'Raleway')};
+        text-align: left;
+    }
 `;
 
 const EventText = styled.p`
@@ -69,9 +107,16 @@ const EventText = styled.p`
     margin: 0;
 
     display: -webkit-box;
-    -webkit-line-clamp: 5; /* количество строк */
+    -webkit-line-clamp: 5;
     -webkit-box-orient: vertical;
     overflow: hidden;
+
+    @media (max-width: 768px) {
+        ${font(16, 23, 'Raleway')};
+        width: 100%;
+        text-align: left;
+        -webkit-line-clamp: 4;
+    }
 `;
 
 const defaultEvents: Event[] = [

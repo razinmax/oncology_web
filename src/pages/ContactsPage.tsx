@@ -5,6 +5,12 @@ import { ContactsPageBlock } from '../components/blocks/ContactsPageBlock.tsx';
 
 const PageTitle = styled.h2`
     ${font(52, null, 'Golos')};
+
+    @media (max-width: 768px) {
+        ${font(32, null, 'Golos')};
+        text-align: center;
+        margin: 0;
+    }
 `;
 
 export const ContactsPage = () => {

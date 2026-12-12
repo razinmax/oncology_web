@@ -6,7 +6,10 @@ import {font} from "../../GlobalStyles.ts";
 import {openInNewTab} from "../../services/commonHandlers.ts";
 import { useEffect, useState } from 'react';
 
-const CustomSwiper = styled(SwiperReact)<{ $height: number }>`
+const CustomSwiper = styled(SwiperReact)<{
+    $height: number;
+    $isNews?: boolean;
+}>`
     display: block;
     height: auto;
 
@@ -15,11 +18,43 @@ const CustomSwiper = styled(SwiperReact)<{ $height: number }>`
     }
 
     @media (max-width: 767px) {
-        min-height: unset;
-    }
+    min-height: unset;
+
+    ${props => props.$isNews && `
+        .swiper-button-prev,
+        .swiper-button-next {
+            top: auto;
+            bottom: 0;
+            width: 44px;
+            height: 44px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .swiper-button-prev {
+            left: calc(50% - 95px);
+        }
+
+        .swiper-button-next {
+            right: calc(50% - 95px);
+        }
+
+        .swiper-button-prev::after,
+        .swiper-button-next::after {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .swiper-pagination {
+            bottom: 15px;
+        }
+    `}
+}
 `;
 
-const Slide = styled(SwiperSlide)<{ isBanner?: boolean, $height: number }>`
+const Slide = styled(SwiperSlide)<{ isBanner?: boolean, $height: number, $isNews?: boolean }>`
     display: flex;
     align-items: center;
 
@@ -42,6 +77,13 @@ const Slide = styled(SwiperSlide)<{ isBanner?: boolean, $height: number }>`
     @media (max-width: 767px) {
         height: auto !important;
         border-radius: 24px;
+        ${props => props.$isNews && `
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: flex-start;
+            gap: 14px;
+            padding: 14px 14px 45px;
+        `}
     }
 `;
 
@@ -51,7 +93,9 @@ const BannerImg = styled.img`
     object-fit: cover;
 
     @media (max-width: 767px) {
-        aspect-ratio: 16 / 9;
+        aspect-ratio: 4 / 5;
+        height: auto;
+        border-radius: 16px;
     }
 
     @media (min-width: 768px) {
@@ -76,6 +120,22 @@ const SlideText = styled.h2<{ font: string }>`
     -webkit-line-clamp: 11;
 `;
 
+
+const NewsSlideContent = styled(SlideContent)`
+    width: 100%;
+    min-width: 0;
+    gap: 16px;
+`;
+
+const NewsSlideText = styled(SlideText)`
+    margin: 0;
+
+    @media (max-width: 767px) {
+        ${font(16, 23, 'Raleway')};
+        -webkit-line-clamp: 8;
+    }
+`;
+
 const SlideImg = styled.img`
     width: 500px;
     height: 500px;
@@ -83,9 +143,21 @@ const SlideImg = styled.img`
     border-radius: 40px;
 `;
 
+
 const NewsSlideImg = styled(SlideImg)`
     width: 350px;
     height: 350px;
+    flex-shrink: 0;
+    object-fit: cover;
+
+    @media (max-width: 767px) {
+        order: -1;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        margin-top: 0;
+        border-radius: 16px;
+    }
 `;
 
 interface SwiperProps {
@@ -138,23 +210,29 @@ export function Swiper({slides, isEvents, isNews, height = 640}: SwiperProps) {
         return (
             <CustomSwiper
                 $height={height}
+                $isNews={true}
                 modules={[Navigation, Pagination, Scrollbar, A11y]}
                 spaceBetween={100}
                 slidesPerView={1}
                 navigation
                 pagination={{clickable: true}}
-                loop={true}>
+                loop={true}
+            >
                 {(slides as News[]).map((item: News, index: number) => (
-                    <Slide key={index}
-                            $height={height}
-                           onClick={() => openInNewTab(item.postUrl)}
-                           style={{cursor: 'pointer'}}>
-                        <SlideContent>
-                            <SlideText font={'Raleway'}>
+                    <Slide
+                        key={index}
+                        $height={height}
+                        $isNews={true}
+                        onClick={() => openInNewTab(item.postUrl)}
+                        style={{cursor: 'pointer'}}
+                    >
+                        <NewsSlideContent>
+                            <NewsSlideText font={'Raleway'}>
                                 {item.text}
-                            </SlideText>
-                        </SlideContent>
-                        <NewsSlideImg src={item.imageUrl} alt={'фото'}/>
+                            </NewsSlideText>
+                        </NewsSlideContent>
+
+                        <NewsSlideImg src={item.imageUrl} alt={'фото'} />
                     </Slide>
                 ))}
             </CustomSwiper>
